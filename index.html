@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SunSwitch</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--sun:#FFC21C;--green:#0F3D2E;--leaf:#1F7A55;--paper:#FBFCF8;--white:#fff;--ink:#10231C;--mute:#52655D;--line:#DCE5DF}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.05;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(44px,7vw,84px);font-weight:800}h2{font-size:clamp(32px,4.5vw,48px)}h3{font-size:24px}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px}
+.logo{display:flex;align-items:center;gap:10px;font:800 22px "Bricolage Grotesque",sans-serif}
+nav .links{display:flex;gap:28px}nav a{color:inherit;text-decoration:none;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:0;border-radius:12px;background:var(--green);color:var(--white);font:700 16px Figtree,sans-serif;text-decoration:none;cursor:pointer}
+.btn.sun{background:var(--sun);color:var(--ink)}
+nav .btn{color:#fff;min-height:44px}
+.hero{background:var(--sun)}
+.hero>div.wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-block:56px 0}
+.hero p{font-size:20px;max-width:30em}.hero .copy{padding-bottom:64px}
+.hero svg{width:100%;align-self:end;display:block}
+section{padding-block:88px}
+.lead{color:var(--mute);max-width:36em;margin:12px 0 36px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}.cols>div{border-top:3px solid var(--green);padding-top:18px}.cols p{color:var(--mute)}
+.calc{background:var(--green);color:var(--white)}.calc .lead{color:#C4D8CF}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+.box{background:var(--white);color:var(--ink);border-radius:20px;padding:28px;min-width:0}
+label{display:flex;justify-content:space-between;gap:12px;font-weight:700;margin-bottom:4px}
+input[type=range]{width:100%;accent-color:var(--leaf);margin:0 0 22px}
+input[type=number],input[type=text],input[type=tel],select{box-sizing:border-box;width:100%;min-height:48px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:16px Figtree,sans-serif;background:var(--white);color:var(--ink);margin-bottom:18px}
+.result{background:var(--sun);display:flex;flex-direction:column;justify-content:center}
+.big{font:800 clamp(44px,6vw,72px)/1 "Bricolage Grotesque",sans-serif;margin:6px 0;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+.chips button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--white);color:var(--ink);font:600 15px Figtree,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.plan{border:1px solid var(--line);border-radius:20px;padding:26px;background:var(--white);display:flex;flex-direction:column;gap:12px}
+.plan.pick{border:3px solid var(--green);background:#FFF4CC}
+.plan .price{font:800 34px "Bricolage Grotesque",sans-serif}.plan ul{margin:0;padding-left:18px;color:var(--mute);flex:1}
+.tag{font-size:14px;font-weight:700;color:var(--leaf);min-height:22px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:s;padding:0;list-style:none}
+.steps li{counter-increment:s}.steps li:before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--sun);font-weight:700;margin-bottom:14px}
+.quote{background:#EAF2ED}
+footer{background:var(--green);color:#C4D8CF;padding-block:36px;font-size:15px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+@media(max-width:800px){.hero>div.wrap,.cols,.grid2,.plans{grid-template-columns:minmax(0,1fr)}.hero .copy{padding-bottom:0}.steps{grid-template-columns:1fr 1fr}nav .links{display:none}section{padding-block:60px}}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--sun);border-bottom:1px solid #E5AA0C}
+header nav{padding-block:12px}
+.menu{display:none;min-height:44px;padding:0 14px;border:1px solid var(--ink);border-radius:10px;background:none;font:700 15px Figtree,sans-serif;color:var(--ink)}
+.act{display:flex;gap:10px}
+section[id]{scroll-margin-top:72px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;list-style:none;padding:0;margin:28px 0 0;font-weight:600;font-size:15px}.facts li:before{content:"✓ ";font-weight:700}
+.tint{background:#EAF2ED}
+.seg{display:flex;gap:8px;margin-bottom:8px}.seg button{flex:1;min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--white);font:700 15px Figtree,sans-serif;color:var(--ink);cursor:pointer}.seg button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+dl{margin:20px 0 0}dl>div{display:flex;justify-content:space-between;gap:16px;border-top:1px solid #FFFFFF33;padding:10px 0}dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.dark{background:var(--green);color:#fff;border-radius:20px;padding:28px;min-width:0}.dark .big{color:var(--sun)}
+.note{font-size:14px;color:var(--mute);margin:18px 0 0}.dark .note{color:#C4D8CF}
+.filter{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.pill{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px;background:#FFF0C2;align-self:flex-start}
+.plan .actions{display:grid;gap:8px;margin-top:auto}
+.ghost{background:none;color:var(--green);border:2px solid var(--green);min-height:46px}
+.checks{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;list-style:none;padding:20px;margin:24px 0 0;border:1px dashed #9DB4A8;border-radius:16px;font-size:15px}
+.mine{background:#F1F6F3;border-radius:10px;padding:10px 12px;font-size:15px;margin:0;overflow-wrap:anywhere}
+.tasks{list-style:none;margin:0;padding:0}.tasks li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}.tasks a{flex:none;color:var(--leaf);font-weight:700;font-size:15px}
+.tick{display:flex;justify-content:flex-start;align-items:center;gap:10px;font-weight:600;min-height:40px}.tick input{width:20px;height:20px;accent-color:var(--leaf);flex:none}
+input[type=date],textarea{box-sizing:border-box;width:100%;min-height:48px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:16px Figtree,sans-serif;margin-bottom:14px;background:#fff;color:var(--ink)}
+.story{border:2px dashed #9DB4A8;border-radius:20px;padding:26px}.story b{display:block;font:800 40px/1 "Bricolage Grotesque",sans-serif;color:var(--leaf);margin-bottom:12px}.story p{color:var(--mute)}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:700;min-height:32px}
+dialog{border:0;border-radius:20px;padding:26px;width:min(440px,calc(100% - 32px));box-sizing:border-box;color:var(--ink)}dialog::backdrop{background:#0009}
+.wa{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.wa>button{display:flex;align-items:center;gap:8px;min-height:52px;padding:0 18px;border:2px solid #fff;border-radius:99px;background:#146C43;color:#fff;font:700 16px Figtree,sans-serif;cursor:pointer;box-shadow:0 8px 24px #0004}
+.wapanel{width:min(300px,calc(100vw - 32px));background:#fff;border-radius:18px;padding:16px;box-shadow:0 16px 48px #0004;box-sizing:border-box}.wapanel a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;font-weight:600;font-size:15px}
+footer{padding-bottom:110px}
+@media(max-width:900px){.checks{grid-template-columns:1fr 1fr}.menu{display:block}nav .links{display:none}nav .links.open{display:flex;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--sun);padding:8px 20px 16px;border-bottom:1px solid #E5AA0C}nav .links.open a{padding:10px 0}}
+@media(max-width:800px){.story b{font-size:32px}}
+@media(max-width:480px){.checks{grid-template-columns:1fr}nav .act .btn{display:none}.tasks li{flex-direction:column;align-items:flex-start;gap:4px}}
+nav .links a.mq{display:none}@media(max-width:480px){nav .links.open a.mq{display:block}}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.app{display:flex;flex-direction:column;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--white)}.app.on{border-color:var(--green);background:#EAF2ED}.app small{display:block;color:var(--mute)}
+.step{display:flex;align-items:center;justify-content:space-between}.step button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--white);color:var(--ink);font:700 22px Figtree,sans-serif;cursor:pointer}.step output{font-weight:700}
+.backup{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center;margin-top:24px}
+.cmp{margin-top:16px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}
+.sum{margin:0}.sum>div{border-top:0;border-bottom:1px solid var(--line)}.sum dt{flex:none}
+.seg a{flex:1;display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:10px;background:#146C43;color:#fff;font-weight:700;font-size:15px;text-decoration:none}
+.track{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;list-style:none;padding:0;margin:0 0 18px}.track li{border-top:4px solid var(--line);padding-top:10px;font-weight:700;color:var(--mute);display:flex;gap:8px;align-items:center}.track li.done{border-color:var(--leaf);color:var(--ink)}
+@media(max-width:1100px){nav .links{gap:16px;font-size:15px}}
+@media(max-width:900px){.apps{grid-template-columns:1fr 1fr}.track{grid-template-columns:1fr}.track li{border-top:0;border-left:4px solid var(--line);padding:6px 0 6px 12px}}
+@media(max-width:800px){.backup{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.apps{grid-template-columns:1fr}}
+@media(max-width:1040px){.menu{display:block}nav .links{display:none}nav .links.open{display:flex;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--sun);padding:8px 20px 16px;border-bottom:1px solid #E5AA0C}nav .links.open a{padding:10px 0}}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.tabs button{min-height:46px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:var(--white);color:var(--ink);font:700 15px Figtree,sans-serif;cursor:pointer}.tabs button[aria-selected=true]{background:var(--green);border-color:var(--green);color:#fff}
+fieldset.box{border:0;margin:0}legend{float:left;width:100%;font:800 22px "Bricolage Grotesque",sans-serif;margin-bottom:14px}legend+*{clear:both}
+#verdict p{margin:0 0 10px}#fix{margin:0;padding-left:20px}#fix li{margin-bottom:12px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:var(--ink);padding:10px 14px;border-radius:8px;z-index:50}.skip:focus{left:8px}
+.err{color:#A32020;font-size:14px;margin:-14px 0 14px}.err:empty{display:none}[aria-invalid=true]{border-color:#A32020!important}
+footer details{border-color:#FFFFFF33;margin-top:8px}
+/* refinement layer */
+:root{--sun:#F2B01E;--soft:#FFF3D1;--paper:#FAF8F2;--mute:#43564E;--line:#E4E0D3;--shadow:0 1px 2px #173F320F,0 12px 32px -16px #173F3233}
+body{line-height:1.65}
+h1{font-size:clamp(42px,5.8vw,70px)}h2{font-size:clamp(30px,3.6vw,42px)}h3{font-size:21px}
+header{background:#FAF8F2F2;border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+nav .links a{padding:4px 0;border-bottom:2px solid transparent}nav .links a[aria-current]{border-color:var(--sun)}
+nav .links.open{background:var(--paper);border-bottom:1px solid var(--line)}
+.hero{background:linear-gradient(180deg,var(--paper),var(--soft))}
+.hero>div.wrap{padding-block:64px;align-items:center}.hero .copy{padding-bottom:0}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 68%,#F2B01E88 68%)}
+.facts{color:var(--mute)}
+.day{margin:0;background:var(--white);border-radius:24px;padding:10px;box-shadow:var(--shadow)}.day svg{width:100%;display:block;border-radius:16px}
+.day figcaption{padding:14px 10px 6px}.now{display:flex;gap:12px;align-items:baseline;min-height:54px}.now b{flex:none;font:800 20px "Bricolage Grotesque",sans-serif;min-width:92px}.now span{font-weight:600}
+.day input{margin:8px 0 4px}.day small{color:var(--mute)}
+.box,.plan,.app{box-shadow:var(--shadow)}.box,.plan,.dark,.story{border-radius:18px}
+.tint{background:#F0F2E9}.quote{background:var(--soft)}
+.result{background:var(--soft)}
+.plan.pick{background:var(--white);border:2px solid var(--green);box-shadow:0 0 0 5px #F2B01E55}
+.app.on,.mine{background:#EEF3EA}
+.btn{border-radius:99px}.wa>button{min-height:48px}
+section{padding-block:80px}
+@media(max-width:800px){.hero>div.wrap{padding-block:36px}section{padding-block:56px}}
+@media(max-width:480px){.wa>button{width:52px;height:52px;padding:0;justify-content:center;font-size:0}.wa>button svg{width:24px;height:24px}}
+.find{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 16px;margin-bottom:12px}.find>div{flex:0 1 320px}.find select{margin:0}#count{margin:0 0 10px;color:var(--mute);font-size:15px}
+.vendors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.vendor{display:flex;flex-direction:column;gap:6px;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:12px}.vendor h3{font-size:18px}.vendor p{margin:0;font-size:13px;line-height:1.45;color:var(--mute)}
+.vendor .mine{color:var(--ink)}
+.va{display:flex;gap:6px;margin-top:auto}.va button{flex:1;min-height:44px;border-radius:99px;border:1px solid var(--green);background:none;color:var(--green);font:700 14px Figtree,sans-serif;cursor:pointer}.va button:first-child{background:var(--green);color:#fff}
+#more{margin-top:14px}#installers .checks{gap:8px;padding:14px;margin-top:14px;font-size:14px}
+@media(max-width:900px){.vendors{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.vendors{grid-template-columns:repeat(2,minmax(0,1fr))}.va{flex-direction:column}}
+@media(max-width:360px){.vendors{grid-template-columns:minmax(0,1fr)}}
+.by{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 24px;border-top:1px solid #FFFFFF33;margin-top:12px}.by b{color:#fff}.by .links{display:flex;flex-wrap:wrap;gap:4px 22px}.by a{color:#fff;font-weight:600;min-height:44px;display:inline-flex;align-items:center;overflow-wrap:anywhere}
+.wapanel a.go{background:#146C43;color:#fff;text-align:center;border-color:#146C43}.wapanel{max-height:calc(100vh - 110px);overflow-y:auto}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<style>body{margin:0}*,[hidden]{}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap" aria-label="Main"><span class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#0F3D2E"/><circle cx="17" cy="17" r="7" fill="#FFC21C"/><path d="M17 4v4M17 26v4M4 17h4M26 17h4M8 8l3 3M23 23l3 3M26 8l-3 3M11 23l-3 3" stroke="#FFC21C" stroke-width="2.4" stroke-linecap="round"/></svg>SunSwitch</span><span class="links" id="links"><a href="#calculator">Calculator</a><a href="#packages">Packages</a><a href="#instalments">Instalments</a><a href="#myplan">My plan</a><a href="#tools">Tools</a><a href="#installers">Installers</a><a href="#care">Care</a><a class="mq" href="#quote">Get a quote</a></span><span class="act"><a class="btn" href="#quote">Get a quote</a><button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button></span></nav></header>
+<div class="hero">
+
+ <div class="wrap"><div class="copy"><h1>Switch off <em>the noise.</em></h1><p>See what your generator costs you each month, then find a solar setup that fits your home or shop.</p><a class="btn" href="#calculator">Calculate my fuel cost</a><ul class="facts"><li>Pay in instalments</li><li>Compare installers</li><li>Maintenance reminders</li></ul></div>
+  <figure class="day" id="day">
+<svg viewBox="0 0 440 300" role="img" aria-labelledby="daysrc">
+ <rect id="sky" width="440" height="300" fill="#CFE6EE"/>
+ <g id="nightsky" fill="#fff" opacity="0"><circle cx="40" cy="40" r="2"/><circle cx="110" cy="72" r="1.5"/><circle cx="190" cy="30" r="2"/><circle cx="300" cy="55" r="1.5"/><circle cx="392" cy="34" r="2"/><circle cx="420" cy="110" r="1.5"/></g>
+ <path d="M30 210Q220 -60 410 210" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 9" opacity=".8"/>
+ <circle id="orb" r="22" fill="#F2B01E"/>
+ <path d="M0 262q110-26 220-8t220-6v52H0z" fill="#2F6B4F"/>
+ <path d="M122 268v-92l98-66 98 66v92z" fill="#FBF8F0"/><path d="M104 180 220 100l116 80-10 15-106-73-106 73z" fill="#173F32"/>
+ <g transform="translate(228 122) rotate(34.6)" fill="#245A7E" stroke="#FBF8F0" stroke-width="2.5"><path d="M0 0h28v24H0zM31 0h28v24H31zM62 0h28v24H62z"/></g>
+ <rect x="200" y="214" width="40" height="54" rx="4" fill="#173F32"/>
+ <g class="win" fill="#A9C9D6" stroke="#173F32" stroke-width="4"><rect x="142" y="200" width="40" height="34" rx="3"/><rect x="258" y="200" width="40" height="34" rx="3"/></g>
+</svg>
+<figcaption><div class="now"><b id="clock"></b><span id="daysrc" aria-live="polite"></span></div>
+ <input id="hour" type="range" min="0" max="23" value="13" aria-label="Time of day">
+ <small>An illustration of one sunny day, using your appliances.</small></figcaption></figure></div>
+</div>
+<span id="main" tabindex="-1"></span>
+<section class="wrap"><h2>Power cuts cost more than light</h2><p class="lead">When the grid goes off, many homes and shops turn to a generator. That brings three problems.</p>
+ <div class="cols"><div><h3>The fuel bill keeps coming</h3><p>Petrol is bought again and again, and prices move. Few people add up what it costs in a month.</p></div>
+ <div><h3>Choosing solar is confusing</h3><p>Panels, inverters and batteries come with unfamiliar numbers. It is hard to know what size you need.</p></div>
+ <div><h3>Buying feels risky</h3><p>Without clear prices and a written plan, people fear paying a lot for a system that cannot carry their load.</p></div></div></section>
+<section class="calc" id="calculator"><div class="wrap"><h2>What is your generator costing you?</h2><p class="lead">Move the sliders. Change the petrol price to what you pay at your station.</p>
+ <div class="grid2"><div class="box">
+  <label for="litres">Petrol used per day <output id="lo"></output></label><input id="litres" type="range" min="1" max="30" value="5">
+  <label for="days">Days used per month <output id="do"></output></label><input id="days" type="range" min="1" max="31" value="26">
+  <label for="price">Petrol price per litre (₦)</label><input id="price" type="number" min="0" value="1150">
+  <label for="service">Monthly servicing and repairs (₦)</label><input id="service" type="number" min="0" value="8000"></div>
+  <div class="box result" aria-live="polite"><b>You spend about</b><div class="big" id="month"></div><b>a month</b><p>That is <b id="year"></b> a year.</p></div></div></div></section>
+<section class="wrap" id="packages"><h2>What do you want to keep running?</h2><p class="lead">Set how many of each you use. We highlight a starting point. An installer should measure your real load before you buy.</p>
+ <div class="apps" id="apps"></div><p id="load" aria-live="polite" style="font-weight:700"></p>
+ <div class="plans" id="plans"></div><p class="lead" style="margin:18px 0 0">Sample packages and prices for this concept. They are not offers.</p>
+ <div class="dark backup" aria-live="polite"><div><h3>How long will the battery last?</h3><p class="note">Estimate with a full battery, no sun and everything selected running together. Real time varies.</p></div><div><div class="big" id="hours"></div><b id="hoursfor"></b></div></div>
+ <details class="cmp"><summary>Compare packages side by side</summary><div class="scroll"><table id="ctable"></table></div></details></section>
+
+<section class="tint" id="instalments"><div class="wrap"><h2>Spread the cost</h2><p class="lead">Choose a package, a deposit and a period. You see the monthly payment and the full price before you commit.</p>
+ <div class="grid2"><div class="box">
+  <label for="plan">Package</label><select id="plan"></select>
+  <label for="dep">Deposit <output id="depo"></output></label><input id="dep" type="range" min="20" max="70" step="5" value="30">
+  <label id="tl">Pay the rest over</label><div class="seg" id="term" role="group" aria-labelledby="tl"><button type="button" data-m="3" aria-pressed="false">3 months</button><button type="button" data-m="6" aria-pressed="true">6 months</button><button type="button" data-m="12" aria-pressed="false">12 months</button></div></div>
+  <div class="dark" aria-live="polite"><b>Your monthly payment</b><div class="big" id="pay"></div>
+   <dl><div><dt>Deposit today</dt><dd id="d1"></dd></div><div><dt>Total you pay</dt><dd id="d2"></dd></div><div><dt>Extra compared with cash</dt><dd id="d3"></dd></div><div><dt>Your generator now</dt><dd id="d4"></dd></div></dl>
+   <p class="note">Sample terms: a flat fee of 3% a month on the balance. Real terms would come from a lender and need approval.</p></div></div></div></section>
+
+<section class="wrap" id="how"><h2>From quote to switch-on</h2><p class="lead">The buying journey this concept proposes.</p>
+ <ol class="steps"><li><h3>Tell us your load</h3><p>List what you use and for how long.</p></li><li><h3>Site visit</h3><p>An installer checks your roof and wiring.</p></li><li><h3>Written quote</h3><p>Parts, warranty and price in one place.</p></li><li><h3>Install and test</h3><p>You see it carry your appliances before handover.</p></li></ol></section>
+<section class="wrap" id="protect" style="padding-top:0"><h2>Pay in stages, not all at once</h2><p class="lead">A proposed safeguard: money is released only as each step is proven. It is a design idea, not a live payment service.</p>
+ <div class="cols"><div><h3>1. Written quote accepted</h3><p>A first part, after you have seen every item, the warranty and the dates.</p></div><div><h3>2. Parts delivered</h3><p>A second part, once serial numbers and models match the quote.</p></div><div><h3>3. System tested</h3><p>The rest, after your appliances run on it and you have your handover papers.</p></div></div></section>
+<section class="wrap" id="installers" style="padding-top:0"><h2>Find an installer you can check</h2><p class="lead">These are sample profiles. A real listing would appear only after the checks below, and only real customers could review it.</p>
+ <div class="find"><div><label for="state">State</label><select id="state"></select></div><p id="count" role="status"></p></div>
+ <div class="vendors" id="list"></div><button type="button" class="btn ghost" id="more"></button>
+ <ul class="checks"><li><b>Business registration</b><br>Confirmed against official records.</li><li><b>Technician identity</b><br>The lead installer’s ID is checked.</li><li><b>Past work</b><br>Three earlier customers confirm their jobs.</li><li><b>Written warranty</b><br>Terms are on file before listing.</li></ul></section>
+
+
+
+<section class="wrap" id="myplan"><h2>Your solar plan</h2><p class="lead">Everything you chose, on one card. Share it with family, a partner or an installer.</p>
+ <div class="grid2"><div class="box"><dl class="sum" id="sum"></dl><div class="seg" style="margin-top:18px"><button type="button" id="copy">Copy plan</button><a id="share" target="_blank" rel="noopener">Send on WhatsApp</a></div><p class="note" id="copied" role="status"></p></div>
+ <form class="box" id="visit" novalidate><h3 style="margin-bottom:14px">Pick a site visit time</h3><label for="vdate">Date</label><input id="vdate" type="date"><label for="vtime">Time</label><select id="vtime"><option>9:00 am</option><option>12:00 noon</option><option>3:00 pm</option></select><button class="btn sun" style="width:100%">Save visit time</button><p id="vmsg" role="status"></p><p class="note">Demo: no installer is booked.</p></form></div>
+ <h3 style="margin:40px 0 16px">Order progress</h3><ol class="track" id="track"></ol><button type="button" class="btn ghost" id="next">Preview next stage</button></section>
+
+<section class="tint" id="tools"><div class="wrap"><h2>Tools to decide with confidence</h2><p class="lead">Check your roof, your budget and your quotes before you pay, and get safe first steps if something goes wrong.</p>
+<div class="tabs" id="tabs" role="tablist" aria-label="Tools"><button type="button" role="tab" id="t0" aria-controls="p0" aria-selected="true">Panels and roof</button><button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="false">Budget finder</button><button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false">Quote checker</button><button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false">Fix a problem</button></div>
+<div role="tabpanel" id="p0" aria-labelledby="t0" class="grid2"><div class="box"><label for="hrs">Hours of use per day <output id="hrso"></output></label><input id="hrs" type="range" min="1" max="16" value="8"><label for="roof">Free, unshaded roof space (square metres)</label><input id="roof" type="number" min="0" value="20"><p class="note">Uses the appliances you set above.</p></div><div class="dark" aria-live="polite"><b>Panels you may need</b><div class="big" id="panels"></div><p id="roofmsg"></p><p class="note">Rough guide: 450 W panels, 4.5 good sun hours, 25% losses and 2.5 m² a panel. Expect less in the rainy season.</p></div></div>
+<div role="tabpanel" id="p1" aria-labelledby="t1" class="grid2" hidden><div class="box"><label for="cash">Money you can put down (₦)</label><input id="cash" type="number" min="0" value="600000"><label for="permonth">Most you can pay each month (₦)</label><input id="permonth" type="number" min="0" value="150000"><p class="note">Uses the sample 3% monthly fee and a 20% to 70% deposit.</p></div><div class="box"><ul class="tasks" id="afford" aria-live="polite"></ul></div></div>
+<div role="tabpanel" id="p2" aria-labelledby="t2" hidden><div class="grid2" id="quotes"><fieldset class="box"><legend>Quote A</legend><label for="qA">Total price (₦)</label><input id="qA" type="number" min="0" inputmode="numeric"><label class="tick"><input type="checkbox" data-q="A" value="Brand and model of each part">Brand and model of each part</label><label class="tick"><input type="checkbox" data-q="A" value="Battery size in kWh">Battery size in kWh</label><label class="tick"><input type="checkbox" data-q="A" value="Panel count and wattage">Panel count and wattage</label><label class="tick"><input type="checkbox" data-q="A" value="Breakers and surge protection">Breakers and surge protection</label><label class="tick"><input type="checkbox" data-q="A" value="Installation and wiring cost">Installation and wiring cost</label><label class="tick"><input type="checkbox" data-q="A" value="Written warranty">Written warranty</label><label class="tick"><input type="checkbox" data-q="A" value="Support after installation">Support after installation</label></fieldset><fieldset class="box"><legend>Quote B</legend><label for="qB">Total price (₦)</label><input id="qB" type="number" min="0" inputmode="numeric"><label class="tick"><input type="checkbox" data-q="B" value="Brand and model of each part">Brand and model of each part</label><label class="tick"><input type="checkbox" data-q="B" value="Battery size in kWh">Battery size in kWh</label><label class="tick"><input type="checkbox" data-q="B" value="Panel count and wattage">Panel count and wattage</label><label class="tick"><input type="checkbox" data-q="B" value="Breakers and surge protection">Breakers and surge protection</label><label class="tick"><input type="checkbox" data-q="B" value="Installation and wiring cost">Installation and wiring cost</label><label class="tick"><input type="checkbox" data-q="B" value="Written warranty">Written warranty</label><label class="tick"><input type="checkbox" data-q="B" value="Support after installation">Support after installation</label></fieldset></div><div class="dark" id="verdict" aria-live="polite" style="margin-top:18px"></div></div>
+<div role="tabpanel" id="p3" aria-labelledby="t3" class="grid2" hidden><div class="box"><label for="fault">What is happening?</label><select id="fault"></select><p class="note">Never open the inverter or battery, or touch damaged wiring.</p></div><div class="box" aria-live="polite"><ol id="fix"></ol></div></div></div></section>
+
+
+
+<section class="tint" id="care"><div class="wrap"><h2>Keep it working</h2><p class="lead">Enter your installation date to get a care schedule. Add any date to your calendar so it reminds you.</p>
+ <div class="grid2"><div class="box"><label for="when">Installation date</label><input id="when" type="date">
+  <div id="items"></div><p class="note">Sample intervals and warranty periods. Follow your own installer’s and maker’s instructions. Your choices stay in this browser.</p></div>
+  <div class="box"><h3>Coming up</h3><ul class="tasks" id="tasks" aria-live="polite"></ul></div></div></div></section>
+<section class="wrap" id="stories" style="padding-top:0"><h2>Customer stories</h2><p class="lead">No stories yet, because SunSwitch has no customers. This is the space each real one would fill.</p>
+ <div class="cols" style="gap:18px"><div class="story" style="border-top:2px dashed #9DB4A8"><b>Before</b><p>What powered the home or shop, and what did it cost each month?</p></div><div class="story" style="border-top:2px dashed #9DB4A8"><b>Switch</b><p>Which system was fitted, by which installer, and how did it go?</p></div><div class="story" style="border-top:2px dashed #9DB4A8"><b>After</b><p>What changed, and what would the customer do differently?</p></div></div>
+ <p style="margin-top:24px"><button type="button" class="btn" id="tell">Share your story</button></p><p class="mine" id="mystory" hidden></p></section>
+<section class="wrap" style="padding-top:0"><h2 style="margin-bottom:18px">Common questions</h2>
+ <details><summary>Will solar run my air conditioner?</summary><p>It can, but it needs a much larger system. An installer should measure your load and size it.</p></details>
+ <details><summary>What happens at night or in the rainy season?</summary><p>Batteries supply power when panels produce little. How long they last depends on their size and on what you switch on.</p></details>
+ <details><summary>Do I pay more with instalments?</summary><p>Yes. The planner shows the extra amount next to the total before you decide.</p></details></section>
+<section class="wrap" id="join" style="padding-top:0"><div class="grid2"><div><h2>Are you an installer?</h2><p class="lead">Apply to be listed. A real application would be checked before your business appears.</p><p class="note">Demo form: nothing is sent or saved.</p></div>
+ <form class="box" id="apply" novalidate><label for="biz">Business name</label><input id="biz" type="text" autocomplete="organization"><label for="cac">Registration (CAC) number</label><input id="cac" type="text"><label for="ist">State</label><select id="ist"></select><label for="iph">Phone</label><input id="iph" type="tel" autocomplete="tel" placeholder="0803 000 0000"><button class="btn" style="width:100%">Preview application</button><p id="amsg" role="status"></p></form></div></section>
+<section class="quote" id="quote"><div class="wrap grid2"><div><h2>Ask for a quote</h2><p class="lead">This is a demo form. It builds a summary for you and sends nothing.</p></div>
+ <form class="box" id="form" novalidate><label for="name">Name</label><input id="name" type="text" autocomplete="name" aria-describedby="e-name"><p class="err" id="e-name"></p><label for="phone">Phone</label><input id="phone" type="tel" autocomplete="tel" placeholder="0803 000 0000" aria-describedby="e-phone"><p class="err" id="e-phone"></p><label for="area">Area</label><input id="area" type="text" placeholder="e.g. Gwarinpa, Abuja" aria-describedby="e-area"><p class="err" id="e-area"></p>
+  <label class="tick"><input type="checkbox" id="attach" checked>Include my solar plan</label><label class="tick"><input type="checkbox" id="consent" aria-describedby="e-consent">I agree to be contacted about this request</label><p class="err" id="e-consent"></p>
+  <button class="btn sun" style="width:100%">Preview my request</button><p id="msg" role="status"></p></form></div></section>
+<footer><div class="wrap"><p>SunSwitch is a design concept. It is not a real company and takes no orders.</p>
+ <div class="by"><p><b>Designed by Divine Andrew</b><br>UI/UX Designer · Abuja, Nigeria</p><p class="links"><a href="mailto:andrewdivine360@gmail.com">andrewdivine360@gmail.com</a><a href="https://www.linkedin.com/in/divine-andrew-195563270/" target="_blank" rel="noopener">LinkedIn</a><a href="https://dribbble.com/Big_vine" target="_blank" rel="noopener">Dribbble</a><a href="https://wa.me/2349017838136" target="_blank" rel="noopener">WhatsApp +234 901 783 8136</a></p></div>
+ <details><summary>Privacy and saved data</summary><p>Nothing you type is sent to SunSwitch. Reminders, visit time, progress and previews are kept in this browser only. WhatsApp and calendar links pass their text to those services when you open them.</p><button type="button" class="btn sun" id="wipe">Clear my saved data</button><p id="wiped" role="status"></p></details></div></footer>
+
+<dialog id="dlg" aria-labelledby="dt"><form id="dform" novalidate><h3 id="dt" style="margin-bottom:12px"></h3><p class="note" style="margin:0 0 14px">This is a preview. It stays in your browser and is not published.</p>
+ <div id="rate"><label for="stars">Rating</label><select id="stars"><option value="">Choose</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div>
+ <label for="words">What happened?</label><textarea id="words" rows="4" maxlength="300"></textarea><p id="derr" role="alert" style="margin:0 0 10px;color:#A32020"></p>
+ <div class="seg"><button type="button" id="cancel">Cancel</button><button style="background:var(--sun)">Save preview</button></div></form></dialog>
+<div class="wa"><div class="wapanel" id="wap" hidden><b>Chat with us on WhatsApp</b><a class="go" href="https://wa.me/2349017838136" target="_blank" rel="noopener">Open WhatsApp chat</a><div id="qs"></div><p class="note" style="margin-top:10px">Not opening? Message <b style="user-select:all">+234 901 783 8136</b></p><p class="note" id="wanote" style="margin-top:10px"></p></div><button type="button" id="wab" aria-label="Ask a question on WhatsApp" aria-expanded="false" aria-controls="wap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>WhatsApp</button></div>
+<script>
+const $=i=>document.getElementById(i),n=v=>'₦'+Math.round(v).toLocaleString('en-NG');
+function calc(){const l=+$('litres').value,d=+$('days').value,m=l*d*Math.max(0,+$('price').value||0)+Math.max(0,+$('service').value||0);$('lo').textContent=l+' L';$('do').textContent=d;$('month').textContent=n(m);$('year').textContent=n(m*12);spend=m;draw()}
+const A=[['LED bulbs',10,6],['Fans',75,2],['TV',100,1],['Fridge',200,0],['Freezer',300,0],['Laptops',75,0],['Pumping machine',750,0],['Air conditioner',1200,0]];
+const P=[['Starter',800,650000,['About 1 kVA inverter','Lights, fans, TV and charging','Small battery backup']],['Home',2500,1800000,['About 3.5 kVA inverter','Adds fridge and laptops','Larger battery backup']],['Business',4000,3900000,['About 5 kVA inverter','Heavier shop or home loads','Expandable battery bank']]];
+let spend=0;
+function apps(){$('apps').innerHTML=A.map((a,k)=>`<div class="app ${a[2]?'on':''}"><span><b>${a[0]}</b><small>about ${a[1]} W each</small></span><span class="step"><button type="button" data-k="${k}" data-s="-1" aria-label="Remove one: ${a[0]}">−</button><output aria-label="${a[0]} quantity">${a[2]}</output><button type="button" data-k="${k}" data-s="1" aria-label="Add one: ${a[0]}">+</button></span></div>`).join('')}
+const load=()=>A.reduce((s,a)=>s+a[1]*a[2],0),fit=()=>P.findIndex(p=>load()<=p[1]);
+$('apps').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=A[+b.dataset.k];a[2]=Math.max(0,Math.min(30,a[2]+ +b.dataset.s));apps();$('apps').querySelector(`[data-k="${b.dataset.k}"][data-s="${b.dataset.s}"]`).focus();draw();if(load()&&fit()>=0)$('plan').value=fit();inst()};
+apps();
+function draw(){const w=load(),i=fit();
+ $('load').textContent=!w?'Select at least one appliance.':`Estimated load: ${w.toLocaleString()} watts. `+(i<0?'This needs a custom design.':`Start with ${P[i][0]}.`);
+ $('plans').innerHTML=P.map((p,k)=>`<article class="plan ${w&&k===i?'pick':''}"><span class="tag">${w&&k===i?'Fits your selection':''}</span><h3>${p[0]}</h3><div class="price">${n(p[2])}</div><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul><p style="margin:0">${spend?`Equals about ${Math.ceil(p[2]/spend)} months of your current fuel spend.`:''}</p><button type="button" class="btn ghost" data-pay="${k}">See instalments</button></article>`).join('')}
+['litres','days','price','service'].forEach(i=>$(i).oninput=()=>{calc();inst()});
+$('form').onsubmit=e=>{e.preventDefault();const v=i=>$(i).value.trim();
+ const bad={name:v('name').length>1?'':'Enter your name.',phone:/^(\+234|0)[789]\d{9}$/.test(v('phone').replace(/\s/g,''))?'':'Enter a Nigerian mobile number, like 0803 000 0000.',area:v('area').length>1?'':'Enter your area.',consent:$('consent').checked?'':'Tick this box so we may contact you.'};
+ Object.entries(bad).forEach(([k,m])=>{$('e-'+k).textContent=m;$(k).setAttribute('aria-invalid',!!m)});
+ const first=Object.keys(bad).find(k=>bad[k]);if(first){$('msg').textContent='';$(first).focus();return}
+ $('msg').textContent=`Preview: ${v('name')} in ${v('area')} wants a quote. Fuel spend is about ${n(spend)} a month.`+($('attach').checked?` Plan attached: ${P[+$('plan').value][0]} package.`:'')+' Nothing was sent.'};
+
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('sunswitch-'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('sunswitch-'+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* 1 instalments */
+let term=6;
+$('plan').innerHTML=P.map((p,k)=>`<option value="${k}" ${k===0?'selected':''}>${p[0]} · ${n(p[2])}</option>`).join('');
+function inst(){const c=P[+$('plan').value][2],pc=+$('dep').value,d=c*pc/100,bal=c-d,fee=bal*.03*term,m=(bal+fee)/term;
+ $('depo').textContent=pc+'%';$('pay').textContent=n(m);$('d1').textContent=n(d);$('d2').textContent=n(c+fee);$('d3').textContent=n(fee);$('d4').textContent=spend?n(spend)+' a month':'';summary()}
+$('plan').onchange=$('dep').oninput=inst;
+$('term').onclick=e=>{const b=e.target.closest('button');if(!b)return;term=+b.dataset.m;[...$('term').children].forEach(x=>x.setAttribute('aria-pressed',x===b));inst()};
+$('plans').onclick=e=>{const b=e.target.closest('[data-pay]');if(b){$('plan').value=b.dataset.pay;inst();$('instalments').scrollIntoView()}};
+/* 2 installers */
+const I=[['Sample Installer, Abia','Abia','Homes and shops'],['Sample Installer, Adamawa','Adamawa','Homes and shops'],['Sample Installer, Akwa Ibom','Akwa Ibom','Homes and shops'],['Sample Installer, Anambra','Anambra','Homes and shops'],['Sample Installer, Bauchi','Bauchi','Homes and shops'],['Sample Installer, Bayelsa','Bayelsa','Homes and shops'],['Sample Installer, Benue','Benue','Homes and shops'],['Sample Installer, Borno','Borno','Homes and shops'],['Sample Installer, Cross River','Cross River','Homes and shops'],['Sample Installer, Delta','Delta','Homes and shops'],['Sample Installer, Ebonyi','Ebonyi','Homes and shops'],['Sample Installer, Edo','Edo','Homes and shops'],['Sample Installer, Ekiti','Ekiti','Homes and shops'],['Sample Installer, Enugu','Enugu','Homes and shops'],['Sample Installer, FCT (Abuja)','FCT (Abuja)','Homes and shops'],['Sample Installer, Gombe','Gombe','Homes and shops'],['Sample Installer, Imo','Imo','Homes and shops'],['Sample Installer, Jigawa','Jigawa','Homes and shops'],['Sample Installer, Kaduna','Kaduna','Homes and shops'],['Sample Installer, Kano','Kano','Homes and shops'],['Sample Installer, Katsina','Katsina','Homes and shops'],['Sample Installer, Kebbi','Kebbi','Homes and shops'],['Sample Installer, Kogi','Kogi','Homes and shops'],['Sample Installer, Kwara','Kwara','Homes and shops'],['Sample Installer, Lagos','Lagos','Homes and shops'],['Sample Installer, Nasarawa','Nasarawa','Homes and shops'],['Sample Installer, Niger','Niger','Homes and shops'],['Sample Installer, Ogun','Ogun','Homes and shops'],['Sample Installer, Ondo','Ondo','Homes and shops'],['Sample Installer, Osun','Osun','Homes and shops'],['Sample Installer, Oyo','Oyo','Homes and shops'],['Sample Installer, Plateau (Jos)','Plateau (Jos)','Homes and shops'],['Sample Installer, Rivers','Rivers','Homes and shops'],['Sample Installer, Sokoto','Sokoto','Homes and shops'],['Sample Installer, Taraba','Taraba','Homes and shops'],['Sample Installer, Yobe','Yobe','Homes and shops'],['Sample Installer, Zamfara','Zamfara','Homes and shops']];
+let city='All',showAll=false,reviews=store.get('reviews',{});
+$('state').innerHTML='<option value="All">All 36 states and FCT</option>'+I.map(i=>`<option>${i[1]}</option>`).join('');
+function installers(){const found=I.filter(i=>city==='All'||i[1]===city),shown=showAll?found:found.slice(0,12);
+ $('count').textContent=`Showing ${shown.length} of ${found.length}`;
+ $('list').innerHTML=shown.map(i=>{const r=reviews[i[0]];return `<article class="vendor"><h3>${i[1]}</h3><p>Sample installer · ${i[2]}<br>No reviews yet</p>${r?`<p class="mine">Your preview (${r.s} of 5): ${esc(r.w)}</p>`:''}<div class="va"><button type="button" data-q="${i[1]}" aria-label="Request a quote in ${i[1]}">Get quote</button><button type="button" data-r="${i[0]}" aria-label="Write a review for ${i[0]}">Review</button></div></article>`}).join('');
+ $('more').hidden=found.length<=12;$('more').textContent=showAll?'Show fewer':`Show all ${found.length}`}
+$('state').onchange=e=>{city=e.target.value;installers()};
+$('more').onclick=()=>{showAll=!showAll;installers();if(!showAll)$('installers').scrollIntoView()};
+let target='';
+function openForm(t,title,stars){target=t;$('dt').textContent=title;$('rate').hidden=!stars;$('dform').reset();$('derr').textContent='';$('dlg').showModal()}
+$('list').onclick=e=>{const q=e.target.closest('[data-q]'),r=e.target.closest('[data-r]');if(q){$('area').value=q.dataset.q;$('quote').scrollIntoView()}if(r)openForm(r.dataset.r,'Review '+r.dataset.r,true)};
+$('tell').onclick=()=>openForm('story','Your story',false);$('cancel').onclick=()=>$('dlg').close();
+function story(){const s=store.get('story','');$('mystory').hidden=!s;$('mystory').textContent=s?'Your preview: '+s:''}
+$('dform').onsubmit=e=>{e.preventDefault();const w=$('words').value.trim(),s=$('stars').value,isStory=target==='story';
+ if(w.length<10||(!isStory&&!s)){$('derr').textContent=isStory?'Write at least 10 characters.':'Choose a rating and write at least 10 characters.';return}
+ if(isStory){store.set('story',w);story()}else{reviews[target]={s,w};store.set('reviews',reviews);installers()}$('dlg').close()};
+/* 3 reminders */
+const M=[['Clean the panels',3,true],['Check the battery',6,true],['Service inverter and wiring',12,true],['Inverter warranty ends',24,false],['Battery warranty ends',36,false]];
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const add=(d,m)=>{const x=new Date(d.getFullYear(),d.getMonth()+m,1);x.setDate(Math.min(d.getDate(),new Date(x.getFullYear(),x.getMonth()+1,0).getDate()));return x};
+const saved=store.get('care',null)||{when:iso(new Date()),on:M.map(()=>true)};
+$('when').value=saved.when;
+$('items').innerHTML=M.map((t,k)=>`<label class="tick"><input type="checkbox" data-k="${k}" ${saved.on[k]?'checked':''}>${t[0]} <span style="color:var(--mute);font-weight:400">${t[2]?'every':'after'} ${t[1]} months</span></label>`).join('');
+function care(){const on=[...$('items').querySelectorAll('input')].map(x=>x.checked),v=$('when').value;store.set('care',{when:v,on});
+ if(!v){$('tasks').innerHTML='<li>Pick your installation date.</li>';return}
+ const start=new Date(v+'T00:00'),now=new Date();now.setHours(0,0,0,0);
+ const rows=M.map((t,k)=>{if(!on[k])return;let i=1,d=add(start,t[1]);while(t[2]&&d<now)d=add(start,t[1]*++i);return{t,d}}).filter(Boolean).sort((a,b)=>a.d-b.d);
+ $('tasks').innerHTML=rows.map(({t,d})=>{const f=x=>iso(x).replace(/-/g,''),end=new Date(d);end.setDate(end.getDate()+1);
+  const u='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Solar: '+t[0])+'&dates='+f(d)+'/'+f(end)+(t[2]?'&recur='+encodeURIComponent('RRULE:FREQ=MONTHLY;INTERVAL='+t[1]):'');
+  return `<li><span><b>${t[0]}</b><br><span style="color:var(--mute)">${d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}${d<now?' · passed':''}</span></span>${d<now?'':`<a href="${u}" target="_blank" rel="noopener">Add to calendar</a>`}</li>`}).join('')||'<li>Tick at least one reminder.</li>'}
+$('when').onchange=$('items').onchange=care;
+/* 4 WhatsApp: put the business number here, digits only, e.g. 234XXXXXXXXXX */
+const WA='2349017838136';
+$('qs').innerHTML=['What size system do I need?','Can I pay in instalments?','Do you install in my area?'].map(q=>`<a target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent('Hello SunSwitch. '+q)}">${q}</a>`).join('');
+$('wanote').textContent=WA?'Opens a WhatsApp chat. SunSwitch is a design concept.':'Demo: no business number is set, so WhatsApp will ask you to pick a contact.';
+const waOpen=o=>{$('wap').hidden=!o;$('wab').setAttribute('aria-expanded',o)};
+$('wab').onclick=()=>waOpen($('wap').hidden);
+const menu=o=>{$('links').classList.toggle('open',o);$('menu').setAttribute('aria-expanded',o)};
+$('menu').onclick=()=>menu(!$('links').classList.contains('open'));$('links').onclick=()=>menu(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){waOpen(false);menu(false)}});
+/* plan summary, visit, progress */
+const BAT=[1200,5000,10000],KVA=[1,3.5,5];
+function summary(){const w=load(),i=fit();roof();day();
+ const hrs=w&&i>=0?BAT[i]*.72/w:0,t=!hrs?'—':hrs>=10?'10+ hours':hrs.toFixed(1)+' hours';
+ $('hours').textContent=t;$('hoursfor').textContent=hrs?`${P[i][0]} package at ${w.toLocaleString()} W`:w?'Needs a custom design':'Add an appliance';
+ const items=A.filter(a=>a[2]).map(a=>a[2]+' × '+a[0]).join(', ')||'None yet';
+ const k=+$('plan').value,v=store.get('visit',null);
+ const rows=[['Appliances',items],['Estimated load',w.toLocaleString()+' W'],['Package',P[k][0]+' · '+n(P[k][2])],['Battery backup',w&&i===k?t:hrs?'See '+P[i][0]+' package':'—'],['Instalments',$('pay').textContent+' × '+term+' months, '+$('d1').textContent+' deposit'],['Total with instalments',$('d2').textContent],['Site visit',v?new Date(v.d+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+', '+v.t:'Not picked']];
+ $('sum').innerHTML=rows.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
+ const text='My SunSwitch plan (demo, sample prices)\n'+rows.map(r=>r[0]+': '+r[1]).join('\n');
+ $('share').href='https://wa.me/?text='+encodeURIComponent(text);$('copy').onclick=()=>{const done=m=>$('copied').textContent=m;navigator.clipboard?navigator.clipboard.writeText(text).then(()=>done('Plan copied.'),()=>done('Copying is blocked here. Use Send on WhatsApp.')):done('Copying is not available here.')}}
+$('ctable').innerHTML='<tr><th scope="col">Feature</th>'+P.map(p=>`<th scope="col">${p[0]}</th>`).join('')+'</tr>'+[['Inverter',k=>KVA[k]+' kVA'],['Battery',k=>BAT[k]/1000+' kWh'],['Load guide',k=>'Up to '+P[k][1].toLocaleString()+' W'],['Price',k=>n(P[k][2])]].map(r=>`<tr><th scope="row">${r[0]}</th>${P.map((p,k)=>`<td>${r[1](k)}</td>`).join('')}</tr>`).join('');
+const STAGES=['Plan chosen','Site visit','Written quote','Installation','Handover'];
+let stage=store.get('stage',0);
+function track(){$('track').innerHTML=STAGES.map((s,k)=>`<li class="${k<=stage?'done':''}" ${k===stage?'aria-current="step"':''}><span>${k<=stage?'✓':k+1}</span>${s}</li>`).join('');$('next').textContent=stage===STAGES.length-1?'Start over':'Preview next stage'}
+$('next').onclick=()=>{stage=(stage+1)%STAGES.length;store.set('stage',stage);track()};
+const tm=new Date();tm.setDate(tm.getDate()+1);$('vdate').min=iso(tm);
+const sv=store.get('visit',null);if(sv){$('vdate').value=sv.d;$('vtime').value=sv.t}
+$('visit').onsubmit=e=>{e.preventDefault();const d=$('vdate').value;if(!d||d<iso(tm)){$('vmsg').textContent='Choose a date from tomorrow onwards.';return}
+ store.set('visit',{d,t:$('vtime').value});$('vmsg').textContent=`Saved in this browser: ${d}, ${$('vtime').value}.`;stage=Math.max(stage,1);store.set('stage',stage);track();summary()};
+track();
+/* tools */
+$('tabs').onclick=e=>{const t=e.target.closest('[role=tab]');if(!t)return;[...$('tabs').children].forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$(x.getAttribute('aria-controls')).hidden=!on})};
+$('tabs').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const l=[...$('tabs').children],x=l[(l.indexOf(e.target)+d+l.length)%l.length];x.focus();x.click()};
+[...$('tabs').children].forEach((x,i)=>x.tabIndex=i?-1:0);
+function roof(){const hr=+$('hrs').value,p=Math.ceil(load()*hr/(450*4.5*.75)),area=p*2.5,have=Math.max(0,+$('roof').value||0);
+ $('hrso').textContent=hr;$('panels').textContent=p;$('roofmsg').textContent=!p?'Add an appliance above.':have>=area?`Needs about ${area} m². Your ${have} m² looks enough.`:`Needs about ${area} m². You are short by about ${Math.ceil(area-have)} m².`}
+$('hrs').oninput=$('roof').oninput=roof;
+function afford(){const c=Math.max(0,+$('cash').value||0),m=Math.max(0,+$('permonth').value||0);
+ $('afford').innerHTML=P.map(p=>{const price=p[2];let msg='Not within this budget yet.';
+  if(c>=price)msg='You can pay in full.';else if(c>=price*.2){const d=Math.min(c,price*.7);for(const t of[3,6,12]){const pm=(price-d)*(1+.03*t)/t;if(pm<=m){msg=`${t} months at ${n(pm)}, with ${n(d)} down.`;break}}}
+  else msg=`Needs at least ${n(price*.2)} down.`;return `<li><span><b>${p[0]}</b> · ${n(price)}<br><span style="color:var(--mute)">${msg}</span></span></li>`}).join('')}
+$('cash').oninput=$('permonth').oninput=afford;
+function verdict(){const q=['A','B'].map(k=>{const all=[...document.querySelectorAll(`[data-q="${k}"]`)];return{k,price:+$('q'+k).value||0,miss:all.filter(x=>!x.checked).map(x=>x.value.charAt(0).toLowerCase()+x.value.slice(1))}});
+ let out=q.map(x=>`<p><b>Quote ${x.k}:</b> ${x.miss.length?'ask for '+x.miss.join(', ').replace('kwh','kWh')+'.':'covers every item on this list.'}</p>`).join('');
+ const [a,b]=q;if(a.price&&b.price)out+=a.price===b.price?'<p><b>Same price.</b> Compare what each includes.</p>':`<p><b>Quote ${a.price<b.price?'A':'B'} is ${n(Math.abs(a.price-b.price))} cheaper.</b> Compare what is included before choosing.</p>`;
+ $('verdict').innerHTML=out}
+$('quotes').oninput=verdict;
+const FX={'No power at all':['Check whether the inverter display is on.','Check whether a breaker has tripped. Reset it once only, with dry hands. If it trips again, leave it off.','Call your installer and say what the display shows.'],'Battery runs out too fast':['Switch off heavy loads such as irons, heaters and air conditioners.','Check whether cloudy weather reduced charging.','If it continues for several sunny days, ask your installer to test the battery.'],'Panels charge poorly':['From the ground, look for dust, leaves or new shade.','Do not climb onto the roof yourself. Book cleaning or a visit.','Note the time and the reading on the display to show your installer.'],'Alarm or error code':['Photograph the code on the display.','Reduce the load and check the maker’s manual for that code.','Send the photo to your installer before restarting anything.'],'Burning smell, smoke or swelling':['Move everyone away now. Do not touch the battery or inverter.','Switch off at the main isolator only if it is away from the problem and clearly safe.','Call 112 if there is smoke or fire, then call your installer. Do not switch it on again.']};
+$('fault').innerHTML=Object.keys(FX).map(k=>`<option>${k}</option>`).join('');
+const fix=()=>$('fix').innerHTML=FX[$('fault').value].map(x=>`<li>${x}</li>`).join('');$('fault').onchange=fix;
+fix();afford();verdict();
+/* day view */
+function day(){const t=+$('hour').value,w=load(),panels=w?Math.ceil(w*8/(450*4.5*.75)):0;
+ const sun=t>6&&t<19?Math.sin(Math.PI*(t-6)/13):0,solar=panels*450*.75*sun,night=sun===0;
+ const x=night?((t+5)%24)/11:(t-6)/13,y=(1-x)*(1-x)*210+2*(1-x)*x*-60+x*x*210;
+ $('orb').setAttribute('cx',30+380*x);$('orb').setAttribute('cy',y);$('orb').setAttribute('fill',night?'#F4F1E4':'#F2B01E');
+ $('sky').setAttribute('fill',night?'#1C2B45':sun<.45?'#F6D9B8':'#CFE6EE');$('nightsky').setAttribute('opacity',night?1:0);
+ document.querySelectorAll('.win rect').forEach(r=>r.setAttribute('fill',night&&w?'#FFD366':'#A9C9D6'));
+ $('clock').textContent=(t%12||12)+':00 '+(t<12?'am':'pm');
+ $('daysrc').textContent=!w?'Add appliances to see your day.':night?'Battery is powering your home.':solar>=w?'Panels are powering your home, with spare for the battery.':'Panels and battery are sharing the load.'}
+$('hour').oninput=day;
+/* highlight the current section in the menu */
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)document.querySelectorAll('#links a:not(.mq)').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+x.target.id))}),{rootMargin:'-40% 0px -55% 0px'});document.querySelectorAll('section[id]').forEach(s=>io.observe(s))}
+/* installer application (preview only) */
+$('ist').innerHTML='<option value="">Choose a state</option>'+I.map(i=>`<option>${i[1]}</option>`).join('');
+$('apply').onsubmit=e=>{e.preventDefault();const ok=$('biz').value.trim().length>2&&$('cac').value.trim().length>4&&$('ist').value&&/^(\+234|0)[789]\d{9}$/.test($('iph').value.replace(/\s/g,''));
+ $('amsg').textContent=ok?`Preview: ${$('biz').value.trim()} in ${$('ist').value} is ready for checks. Nothing was sent.`:'Enter a business name, registration number, state and Nigerian phone number.'};
+$('wipe').onclick=()=>{try{Object.keys(localStorage).filter(k=>k.startsWith('sunswitch-')).forEach(k=>localStorage.removeItem(k))}catch(e){}
+ reviews={};stage=0;$('visit').reset();$('vmsg').textContent='';$('when').value=iso(new Date());$('items').querySelectorAll('input').forEach(x=>x.checked=true);
+ installers();story();care();track();summary();try{localStorage.removeItem('sunswitch-care')}catch(e){}$('wiped').textContent='Saved data cleared.'};
+installers();story();care();
+calc();
+inst();
+</script>
+
+</body>
+</html>
